@@ -2,6 +2,14 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
 /**
+ * Define the major sections of your vault here.
+ * These are the top-level folders that will be used for "Scoped Sidebar" filtering.
+ * 在这里定义你的知识库大类目录。这些是用于“分区侧边栏”过滤的一级文件夹名。
+ *
+ * This constant is extracted to improve code reusability and maintainability across different layouts.
+ * 提取此常量是为了提高代码在不同布局之间的复用性和可维护性。
+ */
+/**
  * Shared components are those that are present on all pages.
  * 共享组件：出现在所有页面上的通用组件（如 Head, Header, Footer）。
  */

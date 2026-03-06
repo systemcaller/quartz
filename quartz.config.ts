@@ -25,7 +25,7 @@ const config: QuartzConfig = {
     // 网站部署的基础 URL
     baseUrl: "systemcaller.online/quartz-obsidian",
     // 忽略的文件或文件夹模式
-    ignorePatterns: [".claude", ".obsidian", ".trash"],
+    ignorePatterns: [".claude", ".obsidian", ".trash", ".keep-the-rhythm","Dailly","Art"],
     // 默认日期类型：'created' (创建日期), 'modified' (修改日期), 或 'published' (发布日期)
     defaultDateType: "created",
     // 全局主题配置

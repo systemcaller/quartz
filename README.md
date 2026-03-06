@@ -2,7 +2,7 @@
 
 这是一个基于 **Quartz v4** 的深度定制示例项目，旨在作为一个**高度可配置的模板（Starter Template）**，提供给 Obsidian 用户直接克隆并快速构建属于自己的、具有 Socratica 风格美学的数字花园。
 
-本项目已经解决了子目录部署、Obsidian 发布脚本稳定性、以及分区侧边栏等核心痛点，你可以直接在此基础上替换 `content/` 中的内容来快速上线。[访问示例网站](https://systemcaller.online/quartz-obsidian/)
+本项目已经解决了子目录部署、Obsidian 发布脚本稳定性、以及分区侧边栏等核心痛点，你可以直接在此基础上替换 `content/` 中的内容来快速上线。
 
 ---
 

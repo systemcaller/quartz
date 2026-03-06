@@ -13,10 +13,10 @@ interface FolderCard {
 
 // 首页卡片配置，folder必须结尾带 / 否则其下的子目录和文件跳转都会出错
 const defaultCards: FolderCard[] = [
-  { title: "First", folder: "Blogs/First/", issue: "ISSUE First", color: "#6e94e8", desc: "简要描述" },
-  { title: "Second", folder: "Blogs/Second/", issue: "ISSUE Second", color: "#a0b38d", desc: "简要描述" },
-  //{ title: "Maintenance", folder: "Blogs/Maintenance/", issue: "ISSUE Maintenance", color: "#d6826d", desc: "简要描述" },
- // { title: "Demo Days", folder: "Blogs/Demo-Days/", issue: "ISSUE Demo Days", color: "#cf8ba3", desc: "简要描述" },
+  { title: "First", folder: "Blogs/First/", issue: "ISSUE 001", color: "#6e94e8", desc: "简要描述" },
+  { title: "Second", folder: "Blogs/Second/", issue: "ISSUE 002", color: "#a0b38d", desc: "简要描述" },
+  //{ title: "Maintenance", folder: "Blogs/Maintenance/", issue: "ISSUE 005", color: "#d6826d", desc: "简要描述" },
+ // { title: "Demo Days", folder: "Blogs/Demo-Days/", issue: "ISSUE 006", color: "#cf8ba3", desc: "简要描述" },
 ]
 
 const Landing: QuartzComponent = (props: QuartzComponentProps) => {
