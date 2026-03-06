@@ -1,11 +1,13 @@
 .DS_Store
 .gitignore
 node_modules
-public
 prof
+public
 tsconfig.tsbuildinfo
 .obsidian
 .quartz-cache
 private/
 .replit
 replit.nix
+.vscode
+.git

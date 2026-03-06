@@ -1,0 +1,217 @@
+@use "../../styles/variables.scss" as *;
+
+/**
+ * 首页样式 — 纯净版
+ * 首页 DOM 已由 renderPage.tsx 完全隔离：
+ *   <body data-slug="index">
+ *     <div id="landing-root">
+ *       <div class="content-container">...</div>
+ *       <footer>...</footer>
+ *     </div>
+ *   </body>
+ * 不再有 #quartz-root / #quartz-body / .page / .center / .sidebar
+ */
+
+// 首页背景
+:global(body[data-slug="index"]), :global(body[data-slug=""]) {
+  background-color: var(--light);
+  background-image:
+    linear-gradient(rgba(180, 180, 180, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 180, 180, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+}
+
+// Landing 根容器
+:global(#landing-root) {
+  width: 100%;
+  min-height: 100vh;
+}
+
+// Footer 在首页居中（独立选择器，避免 :global 嵌套编译问题）
+:global(#landing-root footer) {
+  width: 70%;
+  margin: 0 auto;
+  padding: 2rem 0;
+
+  @media all and (max-width: 1400px) { width: 80%; }
+  @media all and ($tablet) { width: 90%; }
+  @media all and ($mobile) { width: 95%; }
+}
+
+// 核心容器：70% 宽度居中
+.content-container {
+  font-family: var(--bodyFont);
+  width: 70%;
+  margin: 0 auto;
+  padding: 8rem 0 128px 0;
+  position: relative;
+  box-sizing: border-box;
+
+  @media all and (max-width: 1400px) { width: 80%; }
+  @media all and ($tablet) { width: 90%; }
+  @media all and ($mobile) { width: 95%; padding-top: 5rem; }
+}
+
+// 标题
+.landing-header {
+  font-family: var(--headerFont);
+  font-size: 4.5rem;
+  margin: 0 0 1rem 0;
+  color: var(--dark);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+// 副标题行
+.subhead-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+  gap: 2rem;
+}
+
+.page-subhead {
+  font-size: 0.9rem;
+  letter-spacing: 0.12rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.8;
+
+  a {
+    color: var(--secondary);
+    text-decoration: none;
+    &:hover { color: var(--tertiary); }
+  }
+}
+
+// 工具栏
+.tools {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-shrink: 0;
+
+  // Search 组件自身生成 div.search，直接重置其样式
+  :global(.search) {
+    min-width: unset !important;
+    max-width: unset !important;
+    flex-grow: 0 !important;
+  }
+
+  :global(.search-button) {
+    background-color: var(--lightgray) !important;
+    border: 1px solid var(--lightgray) !important;
+    border-radius: 8px !important;
+    height: auto !important;
+    padding: 8px 16px !important;
+    width: auto !important;
+
+    &:hover {
+      background-color: var(--highlight) !important;
+      border-color: var(--secondary) !important;
+    }
+  }
+
+  // Darkmode 组件自身生成 button.darkmode
+  :global(button.darkmode) {
+    background-color: var(--lightgray) !important;
+    border: 1px solid var(--lightgray) !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--highlight) !important;
+      border-color: var(--secondary) !important;
+    }
+  }
+}
+
+// 卡片网格：4 列均分
+.issue-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.5%;
+
+  @media all and (max-width: 1400px) { grid-template-columns: repeat(2, 1fr); }
+  @media all and ($mobile) { grid-template-columns: 1fr; gap: 5%; }
+
+  // 统一所有子元素（<a> 和 <div>）宽度行为
+  & > * {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-decoration: none;
+  }
+}
+
+// 卡片样式
+.content-container .card {
+  text-decoration: none;
+  border-radius: 20px;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  padding: 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+
+  &:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  }
+
+  &.card-1 { background-color: #6e94e8; }
+  &.card-2 { background-color: #a0b38d; }
+  &.card-3 { background-color: #bc8e44; }
+  &.card-4 { background-color: #9577a0; }
+  &.card-5 { background-color: #d6826d; }
+  &.card-6 { background-color: #cf8ba3; }
+
+  .card-title {
+    color: white !important;
+    font-family: var(--headerFont);
+    font-size: 36px;
+    margin: 0;
+    line-height: 1.1;
+    font-weight: 900;
+    z-index: 2;
+  }
+
+  .card-subhead {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    letter-spacing: 0.15rem;
+    font-weight: 700;
+    z-index: 2;
+    margin-top: 1rem;
+    text-transform: uppercase;
+  }
+
+  .card-desc {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    font-weight: 500;
+    z-index: 2;
+    margin-top: 2rem;
+  }
+
+  &.card-coming {
+    background-color: var(--lightgray) !important;
+    opacity: 0.5;
+    .card-title { color: var(--gray) !important; }
+    .card-subhead { color: var(--gray); }
+    .card-desc { color: var(--gray); }
+  }
+}

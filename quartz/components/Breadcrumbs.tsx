@@ -37,7 +37,7 @@ const defaultOptions: BreadcrumbOptions = {
 
 function formatCrumb(displayName: string, baseSlug: FullSlug, currentSlug: SimpleSlug): CrumbData {
   return {
-    displayName: displayName.replaceAll("-", " "),
+    displayName: displayName.replace(/^\d+-/, "").replaceAll("-", " "),
     path: resolveRelative(baseSlug, currentSlug),
   }
 }

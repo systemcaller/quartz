@@ -162,6 +162,14 @@ a {
 .page {
   max-width: calc(#{map.get($breakpoints, desktop)} + 300px);
   margin: 0 auto;
+
+  // 首页：释放 .page 的宽度限制，让 .content-container 的 70% 相对于全屏计算
+  // body[data-slug="index"] &,
+  // body[data-slug=""] & {
+  //   max-width: none;
+  //   width: 100%;
+  //   padding: 0;
+  // }
   & article {
     & > h1 {
       font-size: 2rem;
@@ -306,6 +314,14 @@ a {
     & footer {
       margin-left: 0;
     }
+
+    // 首页布局强制覆盖：消除 Grid 列轨道，释放全部宽度给 .center
+    // body[data-slug="index"] &,
+    // body[data-slug=""] & {
+    //   display: block;
+    //   width: 100%;
+    //   padding: 0;
+    // }
   }
 }
 

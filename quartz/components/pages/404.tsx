@@ -2,9 +2,9 @@ import { i18n } from "../../i18n"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
 const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
-  // If baseUrl contains a pathname after the domain, use this as the home link
+  // 获取基础路径，确保在 GitHub Pages 子路径下也能正确返回首页
   const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
-  const baseDir = url.pathname
+  const baseDir = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/"
 
   return (
     <article class="popover-hint">
